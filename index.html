@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YUMMY</title>
+  <meta name="description"
+    content="YUMMY is a modern food ordering destination for burgers, artisan pizza and pasta, desserts, craft beverages and street bites. Taste the Glow. Crave More.">
+  <meta name="theme-color" content="#050B18">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050B18'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2300F0FF' stroke-width='1.8'/%3E%3Cpath d='M11 17q5 6 10 0' fill='none' stroke='%2300FFAA' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Unbounded (display) + Outfit (interface) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons: Font Awesome (CSS only) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- External css -->
+  <link rel="stylesheet" href="./style/style.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+</head>
+
+<body>
+
+  <!-- Brand emblem (reusable SVG symbol): a glowing smile in a ring -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <symbol id="ym-mark" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17.5" fill="none" stroke="#00F0FF" stroke-width="1.8" />
+      <path d="M12.5 15.5q2-2.4 4 0M23.5 15.5q2-2.4 4 0" fill="none" stroke="#F0F9FF" stroke-width="1.8"
+        stroke-linecap="round" />
+      <path d="M11.5 22.5q8.5 9 17 0z" fill="none" stroke="#00FFAA" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M17 26.2q3 2.2 6 0" fill="none" stroke="#00FFAA" stroke-width="1.4" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#00F0FF] focus:px-5 focus:py-2 focus:text-[#050B18]">Skip
+    to content</a>
+
+
+
+  <!-- ===================== ANNOUNCEMENT BAR ===================== -->
+  <div class="surface border-b border-[#00F0FF]/20">
+    <p
+      class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 flex h-9 items-center justify-center gap-3 text-center text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px]">
+      <i class="fa-solid fa-bolt t-mint"></i>
+      <span class="t-ice">Midnight Cravings: up to 30% off combos</span>
+      <span class="hidden t-mute md:inline">&middot;</span>
+      <span class="hidden t-cyan md:inline">Taste the Glow. Crave More.</span>
+    </p>
+  </div>
+
+
+
+
+
+
+  <!-- ===================== HEADER & NAVIGATION ===================== -->
+  <header class="sticky top-0 z-50 border-b border-[#00F0FF]/20 bg-[#050B18]/90 backdrop-blur-md" id="top">
+    <input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Open menu">
+    <input type="checkbox" id="search-toggle" class="sr-only" aria-label="Open search">
+
+    <div
+      class="bar mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 flex h-[68px] items-center justify-between gap-4 xl:h-[76px]">
+      <!-- Mobile menu button -->
+      <label for="nav-toggle" class="icon-btn -ml-2 xl:hidden" aria-label="Menu">
+        <i class="fa-solid fa-bars-staggered ico-open"></i>
+        <i class="fa-solid fa-xmark ico-close"></i>
+      </label>
+
+      <!-- Logo & tagline -->
+      <a href="#home" class="flex items-center gap-3 max-xl:absolute max-xl:left-1/2 max-xl:-translate-x-1/2"
+        aria-label="YUMMY — home">
+        <svg class="h-9 w-9 shrink-0 xl:h-10 xl:w-10">
+          <use href="#ym-mark" />
+        </svg>
+        <span>
+          <span class="wordmark block text-[22px] xl:text-[24px]">YUMMY</span>
+          <span class="mt-1.5 hidden text-[9px] font-semibold uppercase tracking-[0.2em] t-cyan sm:block">Taste the
+            Glow. Crave More.</span>
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="hidden items-center gap-8 xl:flex 2xl:gap-10" aria-label="Primary">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <div class="has-menu">
+          <a href="#categories" class="nav-link inline-flex items-center gap-2">Categories <i
+              class="fa-solid fa-chevron-down text-[8px]"></i></a>
+          <div class="menu left-1/2 w-[860px] p-9" style="margin-left:-430px">
+            <div class="grid grid-cols-5 gap-8">
+              <div>
+                <p class="kicker mb-3">Burgers &amp; Grills</p>
+                <ul class="space-y-2.5 text-[14px] t-ice">
+                  <li><a href="#categories" class="link-u">Smash Burgers</a></li>
+                  <li><a href="#categories" class="link-u">Chicken Burgers</a></li>
+                  <li><a href="#categories" class="link-u">Grilled Plates</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="kicker mb-3">Pizza &amp; Pasta</p>
+                <ul class="space-y-2.5 text-[14px] t-ice">
+                  <li><a href="#categories" class="link-u">Wood-Fired Pizza</a></li>
+                  <li><a href="#categories" class="link-u">Spaghetti</a></li>
+                  <li><a href="#categories" class="link-u">Baked Pasta</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="kicker mb-3">Desserts</p>
+                <ul class="space-y-2.5 text-[14px] t-ice">
+                  <li><a href="#categories" class="link-u">Layer Cakes</a></li>
+                  <li><a href="#categories" class="link-u">Donuts</a></li>
+                  <li><a href="#categories" class="link-u">Brownies</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="kicker mb-3">Beverages</p>
+                <ul class="space-y-2.5 text-[14px] t-ice">
+                  <li><a href="#categories" class="link-u">Milkshakes</a></li>
+                  <li><a href="#categories" class="link-u">Frappes</a></li>
+                  <li><a href="#categories" class="link-u">Fresh Juices</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="kicker mb-3">Street Bites</p>
+                <ul class="space-y-2.5 text-[14px] t-ice">
+                  <li><a href="#categories" class="link-u">Wings</a></li>
+                  <li><a href="#categories" class="link-u">Fries</a></li>
+                  <li><a href="#categories" class="link-u">Skewers</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#new-arrivals" class="nav-link">New Arrivals</a>
+        <a href="#trending" class="nav-link">Trending</a>
+        <a href="#best-sellers" class="nav-link">Best Sellers</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <!-- Utility icons -->
+      <div class="flex items-center gap-0.5 sm:gap-1">
+        <label for="search-toggle" class="icon-btn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass s-open"></i>
+          <i class="fa-solid fa-xmark s-close"></i>
+        </label>
+        <div class="has-menu relative hidden h-[76px] items-center xl:flex">
+          <a href="#account" class="icon-btn" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+          <div class="menu right-0 w-48 py-3">
+            <ul class="text-[14px] t-ice">
+              <li><a href="#account" class="block px-6 py-2.5">My Account</a></li>
+              <li><a href="#account" class="block px-6 py-2.5">Wishlist</a></li>
+              <li><a href="#account" class="block px-6 py-2.5">Login</a></li>
+              <li><a href="#account" class="block px-6 py-2.5">Register</a></li>
+            </ul>
+          </div>
+        </div>
+        <a href="#account" class="icon-btn hidden sm:grid" aria-label="Wishlist"><i
+            class="fa-regular fa-heart"></i><span class="count">3</span></a>
+        <a href="#menu" class="icon-btn" aria-label="Order bag"><i class="fa-solid fa-bag-shopping"></i><span
+            class="count">2</span></a>
+      </div>
+    </div>
+
+    <!-- Search bar (CSS-only reveal) -->
+    <div class="searchbar collapse border-t border-[#00F0FF]/20 bg-[#0B152B]">
+      <div class="collapse-in">
+        <form action="#" class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 flex items-center gap-4 py-5"
+          role="search">
+          <i class="fa-solid fa-magnifying-glass t-cyan"></i>
+          <input type="search" name="q" placeholder="Search burgers, pizza, shakes, desserts&hellip;"
+            class="w-full bg-transparent font-display text-base outline-none placeholder:text-[#94A3B8]/70 sm:text-2xl"
+            aria-label="Search the menu">
+          <button type="submit"
+            class="hidden text-[12px] font-bold uppercase tracking-[0.18em] t-cyan sm:block">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile drawer (CSS-only) -->
+    <nav class="drawer collapse bg-[#050B18] xl:hidden" aria-label="Mobile">
+      <div class="collapse-in">
+        <div
+          class="max-h-[calc(100svh-110px)] overflow-y-auto mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-8 pt-2">
+          <ul class="text-[15px] font-medium">
+            <li class="drawer-row"><a href="#home" class="block py-4">Home</a></li>
+            <li class="drawer-row"><a href="#menu" class="block py-4">Menu / Shop</a></li>
+          </ul>
+          <p class="kicker pb-1 pt-5">Categories</p>
+
+          <details class="drawer-row">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-medium">
+              Burgers &amp; Grills<i class="fa-solid fa-plus text-[10px] t-cyan"></i></summary>
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5 pl-1 text-[14px] t-mute">
+              <li><a href="#categories">Smash Burgers</a></li>
+              <li><a href="#categories">Chicken Burgers</a></li>
+              <li><a href="#categories">Grilled Plates</a></li>
+            </ul>
+          </details>
+          <details class="drawer-row">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-medium">
+              Pizza &amp; Pasta<i class="fa-solid fa-plus text-[10px] t-cyan"></i></summary>
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5 pl-1 text-[14px] t-mute">
+              <li><a href="#categories">Wood-Fired Pizza</a></li>
+              <li><a href="#categories">Spaghetti</a></li>
+              <li><a href="#categories">Baked Pasta</a></li>
+            </ul>
+          </details>
+          <details class="drawer-row">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-medium">
+              Desserts<i class="fa-solid fa-plus text-[10px] t-cyan"></i></summary>
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5 pl-1 text-[14px] t-mute">
+              <li><a href="#categories">Layer Cakes</a></li>
+              <li><a href="#categories">Donuts</a></li>
+              <li><a href="#categories">Brownies</a></li>
+            </ul>
+          </details>
+          <details class="drawer-row">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-medium">
+              Beverages<i class="fa-solid fa-plus text-[10px] t-cyan"></i></summary>
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5 pl-1 text-[14px] t-mute">
+              <li><a href="#categories">Milkshakes</a></li>
+              <li><a href="#categories">Frappes</a></li>
+              <li><a href="#categories">Fresh Juices</a></li>
+            </ul>
+          </details>
+          <details class="drawer-row">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-[15px] font-medium">
+              Street Bites<i class="fa-solid fa-plus text-[10px] t-cyan"></i></summary>
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5 pl-1 text-[14px] t-mute">
+              <li><a href="#categories">Wings</a></li>
+              <li><a href="#categories">Fries</a></li>
+              <li><a href="#categories">Skewers</a></li>
+            </ul>
+          </details>
+          <ul class="text-[15px] font-medium">
+            <li class="drawer-row"><a href="#new-arrivals" class="block py-4">New Arrivals</a></li>
+            <li class="drawer-row"><a href="#trending" class="block py-4">Trending</a></li>
+            <li class="drawer-row"><a href="#best-sellers" class="block py-4">Best Sellers</a></li>
+            <li class="drawer-row"><a href="#about" class="block py-4">About</a></li>
+          </ul>
+          <div class="mt-6 grid grid-cols-2 gap-3 text-[12px] font-bold uppercase tracking-[0.14em]">
+            <a href="#account" class="btn btn-ghost !px-4"><i class="fa-regular fa-user"></i> Login</a>
+            <a href="#account" class="btn btn-ghost !px-4"><i class="fa-regular fa-heart"></i> Wishlist</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+
+
+
+
+
+
+  <main id="main">
+
+    <!-- ===================== 1. HERO — FULL-SCREEN CSS SLIDER ===================== -->
+    <section id="home" class="hero" aria-label="Featured dishes">
+      <div class="hero-slides">
+        <figure class="slide" style="--d:-1s;--pos:50% 55%">
+          <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=1800&q=76"
+            srcset="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=1200&q=76 1200w, https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=1800&q=76 1800w, https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=2400&q=76 2400w"
+            sizes="100vw" alt="Double cheeseburger with pickles on a dark surface" fetchpriority="high"
+            decoding="async">
+        </figure>
+        <figure class="slide" style="--d:5s;--pos:50% 50%">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1800&q=76"
+            srcset="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=76 1200w, https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1800&q=76 1800w, https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=2400&q=76 2400w"
+            sizes="100vw" alt="Freshly baked pizza on a wooden chopping board" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" style="--d:11s;--pos:50% 50%">
+          <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=1800&q=76"
+            srcset="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=1200&q=76 1200w, https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=1800&q=76 1800w, https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=2400&q=76 2400w"
+            sizes="100vw" alt="Layered chocolate mousse cake with ganache drips" loading="lazy" decoding="async">
+        </figure>
+        <figure class="slide" style="--d:17s;--pos:50% 50%">
+          <img src="https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=1800&q=76"
+            srcset="https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=1200&q=76 1200w, https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=1800&q=76 1800w, https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=2400&q=76 2400w"
+            sizes="100vw" alt="Bowl of ramen noodles with a halved egg, chili and scallions" loading="lazy"
+            decoding="async">
+        </figure>
+      </div>
+      <div class="hero-shade"></div>
+
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 relative pb-10 pt-32 sm:pb-14 lg:pb-16 lg:pt-40">
+        <div class="caps">
+          <div class="cap" style="--d:-1s">
+            <p class="eyebrow">Burgers &amp; Grills</p>
+            <h1 class="hero-title font-display">Stacked. Seared. <em>Glowing.</em></h1>
+            <p class="hero-text">Smash patties, melted cheddar and house sauces, built to order and delivered while the
+              glow is still on.</p>
+          </div>
+          <div class="cap" style="--d:5s">
+            <p class="eyebrow">Artisan Pizza &amp; Pasta</p>
+            <h1 class="hero-title font-display">Fired up after <em>dark.</em></h1>
+            <p class="hero-text">Blistered crusts, slow-simmered sauces and fresh pasta. Comfort food that keeps up with
+              your night.</p>
+          </div>
+          <div class="cap" style="--d:11s">
+            <p class="eyebrow">Desserts &amp; Sweet Treats</p>
+            <h1 class="hero-title font-display">Sweet enough to <em>stop time.</em></h1>
+            <p class="hero-text">Layered cakes, fudge brownies and glazed donuts, made fresh daily for every late-night
+              craving.</p>
+          </div>
+          <div class="cap" style="--d:17s">
+            <p class="eyebrow">Bowls &amp; Street Bites</p>
+            <h1 class="hero-title font-display">One bowl. <em>Zero regrets.</em></h1>
+            <p class="hero-text">Steaming ramen, crispy wings and night-market skewers, ready when you are.</p>
+          </div>
+        </div>
+
+        <div class="mt-9 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:gap-4">
+          <a href="#menu" class="btn btn-neon">Order Now <i class="fa-solid fa-arrow-right-long"></i></a>
+          <a href="#categories" class="btn btn-ghost">Explore Menu</a>
+        </div>
+
+        <div class="mt-12 flex items-end justify-between gap-8 sm:mt-16">
+          <ol class="flex w-full max-w-[640px] gap-3 sm:gap-5" aria-hidden="true">
+            <li class="hbar" style="--d:-1s"><span class="hbar-track"><i></i></span><span
+                class="hbar-label">Burgers</span></li>
+            <li class="hbar" style="--d:5s"><span class="hbar-track"><i></i></span><span class="hbar-label">Pizza</span>
+            </li>
+            <li class="hbar" style="--d:11s"><span class="hbar-track"><i></i></span><span
+                class="hbar-label">Desserts</span></li>
+            <li class="hbar" style="--d:17s"><span class="hbar-track"><i></i></span><span
+                class="hbar-label">Bowls</span></li>
+          </ol>
+          <div class="scroll-cue text-right text-[10px] font-semibold uppercase tracking-[0.3em] t-mute">
+            <span class="mx-auto mb-4 block rotate-180 [writing-mode:vertical-rl]">Scroll</span>
+            <i class="mx-auto"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <!-- Value strip -->
+    <section class="surface border-b border-[#00F0FF]/20" aria-label="Our promise">
+      <ul
+        class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-2 gap-y-6 py-7 lg:grid-cols-4 lg:py-8">
+        <li class="flex items-center gap-4"><i class="fa-solid fa-motorcycle w-6 text-lg t-cyan"></i><span
+            class="text-[12px] font-semibold uppercase tracking-[0.14em]">Fast Delivery<span
+              class="mt-0.5 block text-[12px] font-normal normal-case tracking-normal t-mute">Hot and on
+              time</span></span></li>
+        <li class="flex items-center gap-4"><i class="fa-solid fa-fire-flame-curved w-6 text-lg t-cyan"></i><span
+            class="text-[12px] font-semibold uppercase tracking-[0.14em]">Made Fresh<span
+              class="mt-0.5 block text-[12px] font-normal normal-case tracking-normal t-mute">Prepared to
+              order</span></span></li>
+        <li class="flex items-center gap-4"><i class="fa-solid fa-shield-halved w-6 text-lg t-cyan"></i><span
+            class="text-[12px] font-semibold uppercase tracking-[0.14em]">Safe Packaging<span
+              class="mt-0.5 block text-[12px] font-normal normal-case tracking-normal t-mute">Sealed for
+              freshness</span></span></li>
+        <li class="flex items-center gap-4"><i class="fa-solid fa-headset w-6 text-lg t-cyan"></i><span
+            class="text-[12px] font-semibold uppercase tracking-[0.14em]">24/7 Support<span
+              class="mt-0.5 block text-[12px] font-normal normal-case tracking-normal t-mute">Always here for
+              you</span></span></li>
+      </ul>
+    </section>
+
+
+
+
+
+
+    <!-- ===================== 2. FEATURED CATEGORIES ===================== -->
+    <section id="categories" class="glow-top py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Featured Categories</p>
+            <h2 class="h2 mt-4">Pick your <em>craving</em></h2>
+          </div>
+          <a href="#categories" class="link-u shrink-0 text-[12px] font-semibold uppercase tracking-[0.18em] t-cyan">All
+            Categories <i class="fa-solid fa-arrow-right-long ml-1 text-[11px]"></i></a>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[290px] lg:grid-cols-4 lg:gap-5">
+          <a href="#new-arrivals"
+            class="ctile reveal group relative isolate flex overflow-hidden lg:col-span-2 lg:row-span-2 min-h-[380px] sm:col-span-2">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=78"
+              alt="Burger with lettuce and tomatoes" width="1400" height="1000" loading="lazy" decoding="async"
+              class="ctile-img absolute inset-0 -z-10 h-full w-full object-cover" style="object-position:50% 50%">
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#050B18] via-[#050B18]/35 to-[#050B18]/5"></span>
+            <span class="mt-auto flex w-full items-end justify-between gap-4 p-5 sm:p-7">
+              <span>
+                <span class="block font-display font-semibold leading-tight t-ice text-2xl sm:text-4xl">Burgers &amp;
+                  Grills</span>
+                <span class="mt-2.5 block text-[11px] font-medium uppercase tracking-[0.14em] t-mute">Smash &middot;
+                  Chicken &middot; Grilled</span>
+              </span>
+              <span class="ctile-arrow grid h-11 w-11 shrink-0 place-items-center rounded-full"><i
+                  class="fa-solid fa-arrow-right-long text-xs"></i></span>
+            </span>
+          </a>
+          <a href="#new-arrivals" class="ctile reveal group relative isolate flex overflow-hidden min-h-[260px]">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=78"
+              alt="Pizza with sausage, mushrooms and olives on a white plate" width="1400" height="1000" loading="lazy"
+              decoding="async" class="ctile-img absolute inset-0 -z-10 h-full w-full object-cover"
+              style="object-position:50% 50%">
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#050B18] via-[#050B18]/35 to-[#050B18]/5"></span>
+            <span class="mt-auto flex w-full items-end justify-between gap-4 p-5 sm:p-7">
+              <span>
+                <span class="block font-display font-semibold leading-tight t-ice text-[19px] sm:text-[21px]">Artisan
+                  Pizza &amp; Pasta</span>
+                <span class="mt-2.5 block text-[11px] font-medium uppercase tracking-[0.14em] t-mute">Wood-fired
+                  &middot; Spaghetti &middot; Bakes</span>
+              </span>
+              <span class="ctile-arrow grid h-11 w-11 shrink-0 place-items-center rounded-full"><i
+                  class="fa-solid fa-arrow-right-long text-xs"></i></span>
+            </span>
+          </a>
+          <a href="#new-arrivals" class="ctile reveal group relative isolate flex overflow-hidden min-h-[260px]">
+            <img src="https://images.unsplash.com/photo-1527515545081-5db817172677?auto=format&fit=crop&w=900&q=78"
+              alt="Assorted flavour donuts" width="1400" height="1000" loading="lazy" decoding="async"
+              class="ctile-img absolute inset-0 -z-10 h-full w-full object-cover" style="object-position:50% 50%">
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#050B18] via-[#050B18]/35 to-[#050B18]/5"></span>
+            <span class="mt-auto flex w-full items-end justify-between gap-4 p-5 sm:p-7">
+              <span>
+                <span class="block font-display font-semibold leading-tight t-ice text-[19px] sm:text-[21px]">Desserts
+                  &amp; Sweet Treats</span>
+                <span class="mt-2.5 block text-[11px] font-medium uppercase tracking-[0.14em] t-mute">Cakes &middot;
+                  Donuts &middot; Brownies</span>
+              </span>
+              <span class="ctile-arrow grid h-11 w-11 shrink-0 place-items-center rounded-full"><i
+                  class="fa-solid fa-arrow-right-long text-xs"></i></span>
+            </span>
+          </a>
+          <a href="#new-arrivals" class="ctile reveal group relative isolate flex overflow-hidden min-h-[260px]">
+            <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&w=900&q=78"
+              alt="Tall glass filled with cream on a table" width="1400" height="1000" loading="lazy" decoding="async"
+              class="ctile-img absolute inset-0 -z-10 h-full w-full object-cover" style="object-position:50% 50%">
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#050B18] via-[#050B18]/35 to-[#050B18]/5"></span>
+            <span class="mt-auto flex w-full items-end justify-between gap-4 p-5 sm:p-7">
+              <span>
+                <span class="block font-display font-semibold leading-tight t-ice text-[19px] sm:text-[21px]">Craft
+                  Beverages &amp; Shakes</span>
+                <span class="mt-2.5 block text-[11px] font-medium uppercase tracking-[0.14em] t-mute">Shakes &middot;
+                  Frappes &middot; Juices</span>
+              </span>
+              <span class="ctile-arrow grid h-11 w-11 shrink-0 place-items-center rounded-full"><i
+                  class="fa-solid fa-arrow-right-long text-xs"></i></span>
+            </span>
+          </a>
+          <a href="#new-arrivals" class="ctile reveal group relative isolate flex overflow-hidden min-h-[260px]">
+            <img src="https://images.unsplash.com/photo-1764147385316-a93f2635e7b3?auto=format&fit=crop&w=900&q=78"
+              alt="Vendor handing lamb skewers to a customer at a night market" width="1400" height="1000"
+              loading="lazy" decoding="async" class="ctile-img absolute inset-0 -z-10 h-full w-full object-cover"
+              style="object-position:50% 50%">
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#050B18] via-[#050B18]/35 to-[#050B18]/5"></span>
+            <span class="mt-auto flex w-full items-end justify-between gap-4 p-5 sm:p-7">
+              <span>
+                <span class="block font-display font-semibold leading-tight t-ice text-[19px] sm:text-[21px]">Street
+                  Bites &amp; Combos</span>
+                <span class="mt-2.5 block text-[11px] font-medium uppercase tracking-[0.14em] t-mute">Wings &middot;
+                  Fries &middot; Skewers</span>
+              </span>
+              <span class="ctile-arrow grid h-11 w-11 shrink-0 place-items-center rounded-full"><i
+                  class="fa-solid fa-arrow-right-long text-xs"></i></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- ===================== 3. NEW ARRIVALS ===================== -->
+    <section id="new-arrivals" class="pb-20 lg:pb-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Fresh Off the Grill</p>
+            <h2 class="h2 mt-4">New <em>Arrivals</em></h2>
+          </div>
+          <a href="#new-arrivals"
+            class="link-u shrink-0 text-[12px] font-semibold uppercase tracking-[0.18em] t-cyan">View All <i
+              class="fa-solid fa-arrow-right-long ml-1 text-[11px]"></i></a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=78"
+                alt="Cheeseburger with lettuce, tomato and onion on a dark wooden surface" width="800" height="600"
+                loading="lazy" decoding="async" class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-new">New</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Smoky Truffle Cheeseburger to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Burgers &amp; Grills</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Smoky Truffle
+                Cheeseburger</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.8 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.8</span><span>(64)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;650</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=78"
+                alt="Round white bowl of ramen with a soft egg" width="800" height="600" loading="lazy" decoding="async"
+                class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-new">New</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Soft-Egg Shoyu Ramen to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Bowls</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Soft-Egg Shoyu
+                Ramen</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.7 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.7</span><span>(41)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;540</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=78"
+                alt="Strawberry shake in a clear drinking glass" width="800" height="600" loading="lazy"
+                decoding="async" class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-new">New</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Strawberry Cloud Shake to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Beverages &amp; Shakes</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Strawberry Cloud
+                Shake</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.9 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.9</span><span>(88)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;320</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1551106652-a5bcf4b29ab6?auto=format&fit=crop&w=800&q=78"
+                alt="Three chocolate-coated donuts with sprinkles" width="800" height="600" loading="lazy"
+                decoding="async" class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-new">New</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Choc Sprinkle Donut Trio to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Desserts</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Choc Sprinkle
+                Donut Trio</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.8 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.8</span><span>(57)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;280</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+    <!-- ===================== 4. TRENDING PRODUCTS ===================== -->
+    <section id="trending" class="surface py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Crowd-Pleasers</p>
+            <h2 class="h2 mt-4">Trending <em>now</em></h2>
+          </div>
+          <a href="#trending" class="link-u shrink-0 text-[12px] font-semibold uppercase tracking-[0.18em] t-cyan">View
+            All <i class="fa-solid fa-arrow-right-long ml-1 text-[11px]"></i></a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1544982503-9f984c14501a?auto=format&fit=crop&w=800&q=78"
+                alt="Pepperoni pizza with melted cheese" width="800" height="600" loading="lazy" decoding="async"
+                class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-hot">Hot</span><span
+                  class="badge badge-off badge-2">&minus;15%</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Pepperoni Inferno Pizza to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Pizza &amp; Pasta</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Pepperoni
+                Inferno Pizza</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.9 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.9</span><span>(214)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;890</span><s class="price-old">BDT&nbsp;1,050</s></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1622973536968-3ead9e780960?auto=format&fit=crop&w=800&q=78"
+                alt="Spaghetti on a white ceramic plate" width="800" height="600" loading="lazy" decoding="async"
+                class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Creamy Tomato Spaghetti to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Pizza &amp; Pasta</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Creamy Tomato
+                Spaghetti</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.7 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.7</span><span>(132)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;480</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1766589221606-08bc21fa1acd?auto=format&fit=crop&w=800&q=78"
+                alt="Crispy fried chicken wings with barbecue sauce" width="800" height="600" loading="lazy"
+                decoding="async" class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-off ">&minus;19%</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Crispy BBQ Wings to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Street Bites</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Crispy BBQ Wings
+              </h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.8 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.8</span><span>(176)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;420</span><s class="price-old">BDT&nbsp;520</s></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1647705195905-671a25be159d?auto=format&fit=crop&w=800&q=78"
+                alt="Tray of french fries with dips and condiments" width="800" height="600" loading="lazy"
+                decoding="async" class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-hot">Hot</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Loaded Dip Fries to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Street Bites</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Loaded Dip Fries
+              </h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.6 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.6</span><span>(99)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;310</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 5. BEST SELLERS ===================== -->
+    <section id="best-sellers" class="py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Top-Ordered Favourites</p>
+            <h2 class="h2 mt-4">Best <em>Sellers</em></h2>
+          </div>
+          <a href="#best-sellers"
+            class="link-u shrink-0 text-[12px] font-semibold uppercase tracking-[0.18em] t-cyan">View All <i
+              class="fa-solid fa-arrow-right-long ml-1 text-[11px]"></i></a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=78"
+                alt="Double patty cheeseburger" width="800" height="600" loading="lazy" decoding="async"
+                class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-best">Best Seller</span><span
+                  class="badge badge-off badge-2">&minus;15%</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Double Stack Cheeseburger to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Burgers &amp; Grills</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Double Stack
+                Cheeseburger</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.9 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.9</span><span>(538)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;720</span><s class="price-old">BDT&nbsp;850</s></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=78"
+                alt="Three-layer chocolate cake with cream and dark cherries" width="800" height="600" loading="lazy"
+                decoding="async" class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-best">Best Seller</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Chocolate Cherry Layer Cake to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Desserts</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Chocolate Cherry
+                Layer Cake</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.9 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.9</span><span>(301)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;380</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=78"
+                alt="Chocolate cookie frappe topped with cream" width="800" height="600" loading="lazy" decoding="async"
+                class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-best">Best Seller</span><span
+                  class="badge badge-off badge-2">&minus;15%</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Cookie Crunch Frappe to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Beverages &amp; Shakes</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Cookie Crunch
+                Frappe</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.8 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.8</span><span>(246)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;340</span><s class="price-old">BDT&nbsp;400</s></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=78"
+                alt="Pizza on a wooden chopping board" width="800" height="600" loading="lazy" decoding="async"
+                class="pimg h-full w-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-[#050B18]/60 to-transparent"></span>
+              <div class="badges"><span class="badge badge-best">Best Seller</span></div>
+              <label class="wish" title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Wood-Fired Classic Pizza to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart hidden peer-checked:inline-block t-cyan"></i>
+              </label>
+            </div>
+            <div class="flex flex-1 flex-col p-3.5 sm:p-5">
+              <p class="kicker">Pizza &amp; Pasta</p>
+              <h3 class="mt-2 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[16px]">Wood-Fired
+                Classic Pizza</h3>
+              <div class="mt-2 flex items-center gap-2 text-[12px] t-mute"><span class="stars" role="img"
+                  aria-label="Rated 4.8 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star-half-stroke"></i></span><span class="t-ice">4.8</span><span>(412)</span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"><span
+                  class="price">BDT&nbsp;780</span></div>
+              <button type="button" class="btn-bag mt-4"><i class="fa-solid fa-bag-shopping text-[11px]"></i> Add to
+                Bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 6. CHEF'S SIGNATURE SPOTLIGHT ===================== -->
+    <!-- SAMPLE dish details: replace with your real combo, ingredients and price. -->
+    <section id="signature" class="surface py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mb-10 sm:mb-14">
+          <p class="eyebrow">Chef&rsquo;s Signature Spotlight</p>
+          <h2 class="h2 mt-4">The Midnight <em>Combo Box</em></h2>
+        </div>
+        <article class="panel reveal grid overflow-hidden lg:grid-cols-12">
+          <div class="relative aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[560px]">
+            <img src="https://images.unsplash.com/photo-1763689389824-dd2cea2e5772?auto=format&fit=crop&w=1400&q=78"
+              alt="Burger, fries and drinks served together on a tray" width="1400" height="1050" loading="lazy"
+              decoding="async" class="absolute inset-0 h-full w-full object-cover">
+            <span
+              class="absolute inset-0 bg-gradient-to-t from-[#0B152B]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0B152B]/70"></span>
+            <div class="badges"><span class="badge badge-hot">Chef&rsquo;s Pick</span><span
+                class="badge badge-off">&minus;23%</span></div>
+          </div>
+          <div class="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:p-12">
+            <p class="kicker">Burger &middot; Fries &middot; Shake</p>
+            <h3 class="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">Midnight <em>Combo</em> Box</h3>
+            <div class="mt-4 flex items-center gap-3 text-[13px] t-mute"><span class="stars text-[12px]"><i
+                  class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                  class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span><span
+                class="t-ice">4.9</span><span>(386)</span></div>
+            <p class="mt-6 text-[15px] leading-relaxed t-mute">Our signature late-night bundle: a double smash burger,
+              crinkle-cut fries with a dipping sauce and a chilled shake of your choice, all packed hot in one glowing
+              box.</p>
+            <ul class="mt-6 flex flex-wrap gap-2.5">
+              <li class="chip"><i class="fa-solid fa-burger t-cyan"></i> Double smash patty</li>
+              <li class="chip"><i class="fa-solid fa-cheese t-cyan"></i> Aged cheddar</li>
+              <li class="chip"><i class="fa-solid fa-bowl-food t-cyan"></i> Crinkle fries &amp; dip</li>
+              <li class="chip"><i class="fa-solid fa-glass-water t-cyan"></i> Chilled shake</li>
+            </ul>
+            <div class="mt-8 flex items-baseline gap-3"><span
+                class="font-display text-3xl font-bold t-ice">BDT&nbsp;990</span><s
+                class="text-[15px] t-mute">BDT&nbsp;1,290</s></div>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+              <button type="button" class="btn btn-neon flex-1"><i class="fa-solid fa-bag-shopping"></i> Add to
+                Bag</button>
+              <label
+                class="grid h-[50px] w-full cursor-pointer place-items-center rounded-full border border-[#00F0FF]/25 transition-colors hover:border-[#00F0FF] sm:w-[50px]"
+                title="Add to wishlist">
+                <input type="checkbox" class="peer sr-only" aria-label="Add Midnight Combo Box to wishlist">
+                <i class="fa-regular fa-heart peer-checked:hidden"></i>
+                <i class="fa-solid fa-heart t-cyan hidden peer-checked:inline-block"></i>
+              </label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 7. PROMOTIONAL CAMPAIGN BANNER ===================== -->
+    <section class="relative isolate overflow-hidden" aria-label="Midnight Cravings campaign">
+      <img src="https://images.unsplash.com/photo-1541507387616-5d541d3250c4?auto=format&fit=crop&w=2200&q=74"
+        alt="Neon sign reading Late Nite Eats" width="2200" height="1466" loading="lazy" decoding="async"
+        class="absolute inset-0 -z-20 h-full w-full object-cover">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#050B18] via-[#050B18]/80 to-[#050B18]/40"></div>
+      <div
+        class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid items-center gap-10 py-24 lg:grid-cols-12 lg:py-36">
+        <div class="reveal lg:col-span-8">
+          <p class="eyebrow">Midnight Cravings</p>
+          <h2 class="neon-sign mt-5 font-display text-[34px] font-bold leading-[1.04] sm:text-5xl lg:text-[78px]">Combo
+            deals up to <em>30% off.</em></h2>
+          <p class="mt-6 max-w-md text-[16px] leading-relaxed t-mute">When the city goes quiet, the kitchen lights up.
+            Bundle your favourites after dark and save on every box.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <a href="#signature" class="btn btn-mint">Grab the Deal <i class="fa-solid fa-arrow-right-long"></i></a>
+            <a href="#best-sellers" class="btn btn-ghost">Best Sellers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 8. FEATURED MENU / ESSENTIALS ===================== -->
+    <section id="menu" class="py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Featured Menu</p>
+            <h2 class="h2 mt-4">More to <em>crave</em></h2>
+          </div>
+          <a href="#menu" class="link-u shrink-0 text-[12px] font-semibold uppercase tracking-[0.18em] t-cyan">Full Menu
+            <i class="fa-solid fa-arrow-right-long ml-1 text-[11px]"></i></a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <article class="pcard reveal flex">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=78"
+                alt="Three clear glasses of fresh juice" width="600" height="600" loading="lazy" decoding="async"
+                class="pimg absolute inset-0 h-full w-full object-cover">
+              <div class="badges"></div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="kicker">Beverages</p>
+              <h3 class="mt-1.5 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[15px]">Fresh Juice
+                Trio</h3>
+              <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2"><span class="price">BDT&nbsp;360</span></div>
+              <button type="button" class="btn-bag mt-3.5 !py-2.5">Add to Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=600&q=78"
+                alt="Layered chocolate mousse cake with ganache drips" width="600" height="600" loading="lazy"
+                decoding="async" class="pimg absolute inset-0 h-full w-full object-cover">
+              <div class="badges"></div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="kicker">Desserts</p>
+              <h3 class="mt-1.5 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[15px]">Layered Mousse
+                Cake</h3>
+              <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2"><span class="price">BDT&nbsp;420</span></div>
+              <button type="button" class="btn-bag mt-3.5 !py-2.5">Add to Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=78"
+                alt="Chocolate pouring over a stack of dark brownies" width="600" height="600" loading="lazy"
+                decoding="async" class="pimg absolute inset-0 h-full w-full object-cover">
+              <div class="badges"><span class="badge badge-off">&minus;19%</span></div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="kicker">Desserts</p>
+              <h3 class="mt-1.5 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[15px]">Fudge Brownie
+                Stack</h3>
+              <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2"><span class="price">BDT&nbsp;260</span><s
+                  class="price-old">BDT&nbsp;320</s></div>
+              <button type="button" class="btn-bag mt-3.5 !py-2.5">Add to Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?auto=format&fit=crop&w=600&q=78"
+                alt="Pasta served in a white ceramic bowl" width="600" height="600" loading="lazy" decoding="async"
+                class="pimg absolute inset-0 h-full w-full object-cover">
+              <div class="badges"></div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="kicker">Pizza &amp; Pasta</p>
+              <h3 class="mt-1.5 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[15px]">Creamy Garden
+                Pasta</h3>
+              <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2"><span class="price">BDT&nbsp;520</span></div>
+              <button type="button" class="btn-bag mt-3.5 !py-2.5">Add to Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1426869981800-95ebf51ce900?auto=format&fit=crop&w=600&q=78"
+                alt="Fried chicken on a brown paper bag" width="600" height="600" loading="lazy" decoding="async"
+                class="pimg absolute inset-0 h-full w-full object-cover">
+              <div class="badges"><span class="badge badge-off">&minus;13%</span></div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="kicker">Street Bites</p>
+              <h3 class="mt-1.5 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[15px]">Paper-Bag
+                Fried Chicken</h3>
+              <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2"><span class="price">BDT&nbsp;450</span><s
+                  class="price-old">BDT&nbsp;520</s></div>
+              <button type="button" class="btn-bag mt-3.5 !py-2.5">Add to Bag</button>
+            </div>
+          </article>
+          <article class="pcard reveal flex">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-slate2">
+              <img src="https://images.unsplash.com/photo-1764147385316-a93f2635e7b3?auto=format&fit=crop&w=600&q=78"
+                alt="Vendor handing lamb skewers to a customer at a night market" width="600" height="600"
+                loading="lazy" decoding="async" class="pimg absolute inset-0 h-full w-full object-cover">
+              <div class="badges"></div>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="kicker">Street Bites</p>
+              <h3 class="mt-1.5 font-display text-[14px] font-semibold leading-snug t-ice sm:text-[15px]">Night-Market
+                Skewers</h3>
+              <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2"><span class="price">BDT&nbsp;380</span></div>
+              <button type="button" class="btn-bag mt-3.5 !py-2.5">Add to Bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 9. BRAND HIGHLIGHTS ===================== -->
+    <section id="about" class="surface py-20 lg:py-32">
+      <div
+        class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
+        <div class="reveal relative lg:col-span-5">
+          <div class="panel aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=1200&q=78"
+              alt="Bowl of ramen with chopsticks and a glass of beer" width="1200" height="1500" loading="lazy"
+              decoding="async" class="h-full w-full object-cover">
+          </div>
+        </div>
+        <div class="reveal lg:col-span-7">
+          <p class="eyebrow">About YUMMY</p>
+          <h2 class="h2 mt-5">Food that <em>lights up</em> your night.</h2>
+          <p class="mt-7 max-w-xl text-[16px] leading-[1.8] t-mute">YUMMY is a digital-first kitchen for people who
+            crave something bold. We bring burgers, pizza, pasta, desserts, shakes and street bites together in one
+            glowing menu, prepared fresh and delivered fast.</p>
+          <dl class="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            <div class="flex gap-5"><span
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#00F0FF]/25 bg-[#00F0FF]/5"><i
+                  class="fa-solid fa-fire-burner t-cyan"></i></span>
+              <div>
+                <dt class="text-[13px] font-bold uppercase tracking-[0.14em]">Freshly Prepared Daily</dt>
+                <dd class="mt-2 text-[14px] leading-relaxed t-mute">Every order is cooked to order, never reheated.</dd>
+              </div>
+            </div>
+            <div class="flex gap-5"><span
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#00F0FF]/25 bg-[#00F0FF]/5"><i
+                  class="fa-solid fa-motorcycle t-cyan"></i></span>
+              <div>
+                <dt class="text-[13px] font-bold uppercase tracking-[0.14em]">Fast, Safe Delivery</dt>
+                <dd class="mt-2 text-[14px] leading-relaxed t-mute">Sealed, insulated packaging that arrives hot.</dd>
+              </div>
+            </div>
+            <div class="flex gap-5"><span
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#00F0FF]/25 bg-[#00F0FF]/5"><i
+                  class="fa-solid fa-leaf t-cyan"></i></span>
+              <div>
+                <dt class="text-[13px] font-bold uppercase tracking-[0.14em]">Quality Ingredients</dt>
+                <dd class="mt-2 text-[14px] leading-relaxed t-mute">Fresh produce and carefully sourced staples.</dd>
+              </div>
+            </div>
+            <div class="flex gap-5"><span
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#00F0FF]/25 bg-[#00F0FF]/5"><i
+                  class="fa-solid fa-headset t-cyan"></i></span>
+              <div>
+                <dt class="text-[13px] font-bold uppercase tracking-[0.14em]">24/7 Craving Support</dt>
+                <dd class="mt-2 text-[14px] leading-relaxed t-mute">Real people ready to help, day or night.</dd>
+              </div>
+            </div>
+          </dl>
+          <a href="#menu" class="btn btn-neon mt-12">Explore the Menu <i class="fa-solid fa-arrow-right-long"></i></a>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 10. CUSTOMER TESTIMONIALS ===================== -->
+    <!-- SAMPLE COPY: replace these with genuine customer reviews before launch. -->
+    <section id="reviews" class="py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="reveal mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+          <p class="eyebrow">Testimonials</p>
+          <h2 class="h2 mt-4">Loved by <em>food lovers</em></h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3 lg:gap-8">
+          <figure class="panel reveal flex flex-col p-8 lg:p-10">
+            <span class="stars text-[12px]"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+            <blockquote class="mt-6 flex-1 text-[17px] leading-relaxed t-ice">&ldquo;The double cheeseburger arrived hot
+              and exactly as pictured. The cheese pull on the pizza was unreal too.&rdquo;</blockquote>
+            <figcaption class="mt-8 flex items-center gap-4 border-t border-[#00F0FF]/15 pt-6"><span
+                class="grid h-11 w-11 place-items-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[12px] font-bold t-cyan">AR</span><span
+                class="text-[13px]"><strong class="block font-semibold t-ice">A. R.</strong><span class="t-mute">Burger
+                  lover</span></span></figcaption>
+          </figure>
+          <figure class="panel reveal flex flex-col p-8 lg:p-10">
+            <span class="stars text-[12px]"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+            <blockquote class="mt-6 flex-1 text-[17px] leading-relaxed t-ice">&ldquo;Ordering after midnight has never
+              been this easy. The site is fast, the combo box is great value and the shake was perfect.&rdquo;
+            </blockquote>
+            <figcaption class="mt-8 flex items-center gap-4 border-t border-[#00F0FF]/15 pt-6"><span
+                class="grid h-11 w-11 place-items-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[12px] font-bold t-cyan">MH</span><span
+                class="text-[13px]"><strong class="block font-semibold t-ice">M. H.</strong><span
+                  class="t-mute">Night-owl regular</span></span></figcaption>
+          </figure>
+          <figure class="panel reveal flex flex-col p-8 lg:p-10">
+            <span class="stars text-[12px]"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star-half-stroke"></i></span>
+            <blockquote class="mt-6 flex-1 text-[17px] leading-relaxed t-ice">&ldquo;The chocolate cherry cake is
+              dangerous. Beautiful packaging, quick delivery and support answered my question in minutes.&rdquo;
+            </blockquote>
+            <figcaption class="mt-8 flex items-center gap-4 border-t border-[#00F0FF]/15 pt-6"><span
+                class="grid h-11 w-11 place-items-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[12px] font-bold t-cyan">SK</span><span
+                class="text-[13px]"><strong class="block font-semibold t-ice">S. K.</strong><span class="t-mute">Dessert
+                  fan</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 11. ACCOUNT: SIGN IN & REGISTER ===================== -->
+    <section id="account" class="surface py-20 lg:py-28">
+      <div
+        class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="reveal lg:col-span-5">
+          <p class="eyebrow">Member Access</p>
+          <h2 class="h2 mt-5">Join the <em>glow club.</em></h2>
+          <p class="mt-6 max-w-md text-[16px] leading-relaxed t-mute">Create a free account to save your favourites,
+            reorder in one tap and unlock member-only combo deals.</p>
+          <ul class="mt-9 space-y-4 text-[15px]">
+            <li class="flex items-center gap-4"><i class="fa-solid fa-circle-check t-mint"></i> Save favourites to your
+              wishlist</li>
+            <li class="flex items-center gap-4"><i class="fa-solid fa-circle-check t-mint"></i> Faster checkout and easy
+              reorders</li>
+            <li class="flex items-center gap-4"><i class="fa-solid fa-circle-check t-mint"></i> Early access to new menu
+              drops</li>
+          </ul>
+        </div>
+
+        <!-- CSS-only tabs: radio inputs drive the visible form -->
+        <div class="reveal panel relative p-6 sm:p-9 lg:col-span-7">
+          <input type="radio" name="auth" id="tab-login" class="sr-only" checked>
+          <input type="radio" name="auth" id="tab-register" class="sr-only">
+
+          <div class="tabs flex gap-2 rounded-full border border-[#00F0FF]/25 bg-[#050B18]/70 p-1.5" role="tablist">
+            <label for="tab-login" class="tab-label">Login</label>
+            <label for="tab-register" class="tab-label">Register</label>
+          </div>
+
+          <div class="tab-panels mt-8">
+            <form action="#" class="tab-panel p-login" aria-label="Login">
+              <div class="space-y-5">
+                <div><label for="li-email" class="label">Email</label><input id="li-email" type="email" name="email"
+                    required placeholder="you@example.com" autocomplete="email" class="field"></div>
+                <div><label for="li-pass" class="label">Password</label><input id="li-pass" type="password"
+                    name="password" required placeholder="Your password" autocomplete="current-password" class="field">
+                </div>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-4 text-[13px] t-mute">
+                <label class="flex cursor-pointer items-center gap-2.5"><input type="checkbox" class="check"> Remember
+                  me</label>
+                <a href="#account" class="link-u t-cyan">Forgot password?</a>
+              </div>
+              <button type="submit" class="btn btn-neon mt-8 w-full">Login <i
+                  class="fa-solid fa-arrow-right-long"></i></button>
+            </form>
+
+            <form action="#" class="tab-panel p-register" aria-label="Register">
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div><label for="rg-name" class="label">Full name</label><input id="rg-name" type="text" name="name"
+                    required placeholder="Your name" autocomplete="name" class="field"></div>
+                <div><label for="rg-phone" class="label">Phone</label><input id="rg-phone" type="tel" name="phone"
+                    placeholder="+880 ..." autocomplete="tel" class="field"></div>
+                <div class="sm:col-span-2"><label for="rg-email" class="label">Email</label><input id="rg-email"
+                    type="email" name="email" required placeholder="you@example.com" autocomplete="email" class="field">
+                </div>
+                <div class="sm:col-span-2"><label for="rg-pass" class="label">Password</label><input id="rg-pass"
+                    type="password" name="password" required minlength="8" placeholder="At least 8 characters"
+                    autocomplete="new-password" class="field"></div>
+              </div>
+              <label class="mt-5 flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed t-mute"><input
+                  type="checkbox" required class="check mt-0.5"> I agree to the Terms and Privacy Policy.</label>
+              <button type="submit" class="btn btn-neon mt-8 w-full">Create Account <i
+                  class="fa-solid fa-arrow-right-long"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- ===================== 12. NEWSLETTER ===================== -->
+    <section id="newsletter" class="py-20 lg:py-28">
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="panel reveal grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-12 lg:p-16">
+          <div class="lg:col-span-6">
+            <p class="eyebrow">VIP Deals</p>
+            <h2 class="h2 mt-5">Never miss a <em>menu drop.</em></h2>
+            <p class="mt-5 max-w-md text-[15px] leading-relaxed t-mute">New dishes, VIP offers and promo alerts,
+              delivered occasionally and never noisy.</p>
+          </div>
+          <form action="#" class="lg:col-span-6" aria-label="Newsletter subscription">
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <label for="nl-email" class="sr-only">Email address</label>
+              <input id="nl-email" type="email" name="email" required placeholder="Your email address"
+                class="field sm:flex-1">
+              <button type="submit" class="btn btn-mint">Subscribe <i class="fa-solid fa-arrow-right-long"></i></button>
+            </div>
+            <p class="mt-4 text-[12px] t-mute">By subscribing you agree to receive YUMMY emails. Unsubscribe at any
+              time.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================== 13. FOOTER ===================== -->
+  <footer class="surface border-t border-[#00F0FF]/25">
+    <div
+      class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-24">
+
+      <div class="sm:col-span-2 lg:col-span-4">
+        <a href="#home" class="inline-flex items-center gap-3" aria-label="YUMMY — home">
+          <svg class="h-11 w-11">
+            <use href="#ym-mark" />
+          </svg>
+          <span class="wordmark text-[28px]">YUMMY</span>
+        </a>
+        <p class="mt-5 font-display text-[15px] font-semibold t-cyan">Taste the Glow. Crave More.</p>
+        <p class="mt-4 max-w-sm text-[14px] leading-relaxed t-mute">A modern, digital-first food destination for
+          burgers, artisan pizza and pasta, desserts, craft beverages and street bites, prepared fresh and delivered
+          fast.</p>
+        <div class="mt-7 flex gap-2.5">
+          <a href="#" class="social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <nav class="lg:col-span-2" aria-label="Shop">
+        <h3 class="kicker !text-[11px] t-cyan">Menu</h3>
+        <ul class="mt-6 space-y-3.5 text-[14px] t-mute">
+          <li><a href="#new-arrivals" class="foot-link">New Arrivals</a></li>
+          <li><a href="#trending" class="foot-link">Trending</a></li>
+          <li><a href="#best-sellers" class="foot-link">Best Sellers</a></li>
+          <li><a href="#signature" class="foot-link">Chef&rsquo;s Signature</a></li>
+          <li><a href="#menu" class="foot-link">Featured Menu</a></li>
+        </ul>
+      </nav>
+
+      <nav class="lg:col-span-2" aria-label="Food categories">
+        <h3 class="kicker !text-[11px] t-cyan">Categories</h3>
+        <ul class="mt-6 space-y-3.5 text-[14px] t-mute">
+          <li><a href="#categories" class="foot-link">Burgers &amp; Grills</a></li>
+          <li><a href="#categories" class="foot-link">Pizza &amp; Pasta</a></li>
+          <li><a href="#categories" class="foot-link">Desserts</a></li>
+          <li><a href="#categories" class="foot-link">Beverages &amp; Shakes</a></li>
+          <li><a href="#categories" class="foot-link">Street Bites</a></li>
+        </ul>
+      </nav>
+
+      <nav class="lg:col-span-2" aria-label="Customer support">
+        <h3 class="kicker !text-[11px] t-cyan">Support</h3>
+        <ul class="mt-6 space-y-3.5 text-[14px] t-mute">
+          <li><a href="#account" class="foot-link">My Account</a></li>
+          <li><a href="#account" class="foot-link">Login / Register</a></li>
+          <li><a href="#" class="foot-link">Delivery Info</a></li>
+          <li><a href="#" class="foot-link">Help Centre</a></li>
+          <li><a href="#" class="foot-link">Allergen Guide</a></li>
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-2">
+        <h3 class="kicker !text-[11px] t-cyan">Contact</h3>
+        <!-- PLACEHOLDER contact details: replace before launch. -->
+        <address class="mt-6 space-y-3.5 text-[14px] not-italic t-mute">
+          <p class="flex gap-3"><i class="fa-solid fa-location-dot mt-1 w-4 t-cyan"></i><span>Dhaka, Bangladesh</span>
+          </p>
+          <p class="flex gap-3"><i class="fa-solid fa-phone mt-1 w-4 t-cyan"></i><a href="tel:+8800000000000"
+              class="foot-link">+880 0000 000000</a></p>
+          <p class="flex gap-3"><i class="fa-solid fa-envelope mt-1 w-4 t-cyan"></i><a href="mailto:hello@yummy.example"
+              class="foot-link break-all">hello@yummy.example</a></p>
+          <p class="flex gap-3"><i class="fa-regular fa-clock mt-1 w-4 t-cyan"></i><span>Open 24/7</span></p>
+        </address>
+      </div>
+    </div>
+
+    <!-- Footer newsletter -->
+    <div class="border-t border-[#00F0FF]/15">
+      <div
+        class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:justify-between">
+        <p class="text-[12px] font-bold uppercase tracking-[0.2em] t-ice">Get VIP deals &amp; menu drops</p>
+        <form action="#" class="flex w-full flex-col gap-3 sm:flex-row lg:max-w-xl" aria-label="Footer newsletter">
+          <label for="ft-email" class="sr-only">Email address</label>
+          <input id="ft-email" type="email" name="email" required placeholder="Your email address"
+            class="field sm:flex-1">
+          <button type="submit" class="btn btn-neon">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-[#00F0FF]/15">
+      <div
+        class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col items-center justify-between gap-4 py-6 text-center text-[12px] t-mute sm:flex-row sm:text-left">
+        <p>&copy; 2026 YUMMY. All rights reserved.</p>
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <li><a href="#" class="foot-link">Privacy</a></li>
+          <li><a href="#" class="foot-link">Terms</a></li>
+          <li><a href="#top" class="foot-link">Back to top <i class="fa-solid fa-arrow-up ml-1 text-[10px]"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
